@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+a{
+color:yellow;
+text-decoration:none;
+font-weight:bold;
+}
+#div1{
+height:400px;
+padding-top:30px;
+background-image:url(https://media.istockphoto.com/id/1279690557/photo/innovation-and-new-ideas-lightbulb-concept-with-question-mark.jpg?s=612x612&w=0&k=20&c=uIdz_VQVUJBsESGPLShjwwrcGg3LUYOca20FdK26N08=);
+background-repeat:no-repeat;
+background-size:cover;
+}
+table{
+text-align:center;
+width:100%;
+font-size:20px;
+}
+body{
+margin:0;
+animation:animate 6s infinite;
+}
+@keyframes animate{
+0%{background-color:lightseagreen;}
+25%{background-color:lightgoldenrodyellow;}
+50%{background-color:lightslategray;}
+75%{background-color:lightcoral;}
+100%{background-color:lightgreen;}
+}
+h2{
+text-align:center;
+margin-top:20px;
+animation:animate1 2s infinite alternate;
+}
+@keyframes animate1{
+from{font-size:20px; color:green;}
+to{font-size:25px; color:blue;}
+}
+#welcome{
+text-align:center;
+font-weight:bold;
+font-size:20px;
+margin-top:15px;
+color:darkgreen;
+}
+.container{
+display:flex;
+gap:10px;
+padding:40px 10px;
+background-color:lime;
+flex-wrap:wrap;
+}
+.card{
+background:transparent;
+width:30%;
+text-align:center;
+font-size:18px;
+}
+.card img{
+width:90%;
+height:250px;
+border-radius:8px;
+object-fit:cover;
+}
+.card p{
+text-align:justify;
+padding:10px;
+}
+.card button{
+padding:10px 25px;
+font-size:22px;
+font-weight:bold;
+cursor:pointer;
+background-image:linear-gradient(hotpink, cyan);
+border:none;
+border-radius:10px;
+}
+.card button:hover{
+background-image:linear-gradient(cyan, hotpink);
+border:5px solid darkgreen;
+}
+.quiz-box{
+text-align:center;
+font-size:20px;
+margin:30px;
+padding:20px;
+border-radius:10px;
+background-color:ghostwhite;
+display:none;
+}
+</style>
+<title>Class#46(Final Project)</title>
+</head>
+<body onload="register()">
+<div id="div1">
+<table>
+<tr>
+<th><a href="#">Home</a></th>
+<th><a href="#gk">General Knowledge</a></th>
+<th><a href="#math">Math</a></th>
+<th><a href="#science">Science</a></th>
+</tr>
+</table>
+<h1 style="padding:130px; text-align:center; opacity:0.3; color:white;">Codeyoung</h1>
+</div>
+<h2>Your name is registered below.</h2>
+<p id="welcome"></p>
+<div class="container">
+
+
+<div class="card">
+<img alt="General Knowledge" src="https://tse3.mm.bing.net/th/id/OIP.GESFc7dGwialf6nplpRiXgHaEK?pid=Api&P=0&h=220">
+<p>General knowledge is information that has been accumulated over time through various media and sources.[1] It excludes specialized learning that can only be obtained with extensive training and information confined to a single medium. General knowledge is an essential component of crystallized intelligence. It is strongly associated with general intelligence and with openness to experience.</p>
+<button onclick="showGk()">Start General Knowledge Quiz</button>
+</div>
+
+<div class="card">
+<img alt="Math" src="https://infinitylearn.com/surge/wp-content/uploads/2021/12/MicrosoftTeams-image-58.jpg">
+<p>Mathematics is a field of study that discovers and organizes methods, theories, and theorems that are developed and proved for the needs of empirical sciences and mathematics itself. There are many areas of mathematics, which include number theory (the study of numbers), algebra (the study of formulas and related structures), geometry (the study of shapes and spaces that contain them), analysis (the study of continuous changes), and set theory (presently used as a foundation for all mathematics).</p>
+<button onclick="showMath()">Start Math Quiz</button>
+</div>
+
+<div class="card">
+<img alt="Science" src="https://img.freepik.com/premium-photo/science-background-illustration-scientific-design-flasks-glass-chemistry-physics-elements_839051-3762.jpg?w=2000">
+<p>Science is a systematic discipline that builds and organises knowledge in the form of testable hypotheses and predictions about the universe. Modern science is typically divided into two or three major branches the natural sciences, which study the physical world, and the social sciences, which study individuals and societies. While referred to as the formal sciences, the study of logic, mathematics, and theoretical computer science are typically regarded as separate because they rely on deductive reasoning instead of the scientific method as their main methodology. Meanwhile, applied sciences are disciplines that use scientific knowledge for practical purposes, such as engineering and medicine.</p>
+<button onclick="showScience()">Start Science Quiz</button>
+</div>
+<hr>
+
+</div>
+
+<div id="gk" class="quiz-box">
+<h3>General Knowledge Quiz</h3>
+<p>1. What Country Has The Highest Population?</p>
+<button onclick="rightAnswer()">India</button>
+<button onclick="wrongAnswer()">United States Of America(USA)</button>
+<p>2. What book Is 7th PLace Of The Most Selling Book In The World?</p>
+<button onclick="rightAnswer()">The Lord Of The Rings</button>
+<button onclick="wrongAnswer()">Blood On The River</button>
+</div>
+
+<div id="math" class="quiz-box">
+<h3>Mathematics Questions</h3>
+<p>1. What is 100000 x 0?</p>
+<button onclick="rightAnswer()">0</button>
+<button onclick="wrongAnswer()">100001</button>
+<p>2. What is 7/2?</p>
+<button onclick="rightAnswer()">3.5</button>
+<button onclick="wrongAnswer()">3</button>
+</div>
+
+<div id="science" class="quiz-box">
+<h3>Science Quiz</h3>
+<p>1. How many pandas are left in the world?</p>
+<button onclick="rightAnswer()">4 million</button>
+<button onclick="wrongAnswer()">70,000</button>
+<p>2. Where was the first koala found?</p>
+<button onclick="rightAnswer()">France</button>
+<button onclick="wrongAnswer()">England</button>
+</div>
+<script>
+function register(){
+let name = prompt("register your name for the quiz.");
+if(name == null || name.trim() == ""){
+name = "guest";
+
+}
+document.getElementById("welcome").innerHTML = "Hello " + name + ", Welcome to Tech Learner. Your name is now registered.";
+
+document.getElementById("div1").style.backgroundImage =
+                "url('https://img.freepik.com/free-vector/question-marks-background_78370-2896.jpg?semt=ais_hybrid&w=740&q=80')";
+}
+function rightAnswer(){
+alert("You Have Gotten The Correct Answer! Congratulations!");
+}
+function wrongAnswer(){
+alert("You Have Gotten The Incorrect Answer. Try Again!");
+}
+function hideAll(){
+document.getElementById("gk").style.display = "none";
+document.getElementById("math").style.display = "none";
+document.getElementById("science").style.display = "none";
+}
+function showGk(){
+hideAll();
+document.getElementById("gk").style.display = "block";
+}
+function showMath(){
+hideAll();
+document.getElementById("math").style.display = "block";
+}
+function showScience(){
+hideAll();
+document.getElementById("science").style.display = "block";
+}
+</script>
+</body>
+</html>
